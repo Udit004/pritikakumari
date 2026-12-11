@@ -12,7 +12,7 @@ import {
   FileSpreadsheet,
   ChevronLeft,
   ChevronRight,
-  ArrowRight,
+  ArrowLeft,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
@@ -150,12 +150,10 @@ export default function CertificateList() {
     return Math.max(800, travel);
   };
 
-  // For Left-to-Right motion:
-  // Card 1 is at the start (x = -maxTravel). As track moves to the right,
-  // Card 2, 3, 4, 5, 6 slide in from the left and travel across to the right.
-  const displayCertificates = isScrollable
-    ? [...filteredCertificates].reverse()
-    : filteredCertificates;
+  // For Right-to-Left motion:
+  // Card 1 starts at x = 0 on the left. As track moves leftward (-maxTravel),
+  // Card 2, 3, 4, 5, 6 slide in from the right and travel across to the left.
+  const displayCertificates = filteredCertificates;
 
   useGSAP(
     () => {
@@ -163,7 +161,7 @@ export default function CertificateList() {
 
       const mm = gsap.matchMedia();
 
-      // Desktop: Smooth Pinned Horizontal Scrub from Left to Right
+      // Desktop: Smooth Pinned Horizontal Scrub from Right to Left
       mm.add("(min-width: 1024px)", () => {
         const track = trackRef.current;
         const container = streamSectionRef.current;
@@ -191,14 +189,14 @@ export default function CertificateList() {
           },
         });
 
-        // Movement from Left to Right:
-        // Starts shifted left (-getMaxTravel()) showing Card 01 (Excel).
-        // Glides rightward to 0 as you scroll, then unpins and continues website scrolling.
+        // Movement from Right to Left:
+        // Starts at 0 showing Card 01 (Excel) on the left.
+        // Glides leftward to -getMaxTravel() as you scroll, then unpins and continues website scrolling.
         tl.fromTo(
           track,
-          { x: () => -getMaxTravel() },
+          { x: 0 },
           {
-            x: 0,
+            x: () => -getMaxTravel(),
             ease: "none",
           }
         );
@@ -231,7 +229,7 @@ export default function CertificateList() {
       } else if (trackRef.current && streamSectionRef.current) {
         const maxTravel = getMaxTravel();
         const progress = targetIdx / Math.max(1, filteredCertificates.length - 1);
-        const targetX = -maxTravel + progress * maxTravel;
+        const targetX = -progress * maxTravel;
         gsap.to(trackRef.current, {
           x: targetX,
           duration: 0.5,
@@ -320,7 +318,7 @@ export default function CertificateList() {
       {/* ── Desktop & Tablet Showcase Area (>= 768px) ── */}
       <div className="hidden md:block w-full">
         {isScrollable ? (
-          /* SINGLE-ROW HORIZONTAL SHOWCASE RIBBON (Movement Left -> Right) */
+          /* SINGLE-ROW HORIZONTAL SHOWCASE RIBBON (Movement Right -> Left) */
           <div ref={streamSectionRef} className="relative w-full overflow-hidden py-4">
             {/* Edge Vignette Masks for Soft Dissolve */}
             <div
@@ -339,8 +337,8 @@ export default function CertificateList() {
             {/* Directional Tag Pill */}
             <div className="max-w-7xl mx-auto px-6 sm:px-12 mb-4 flex items-center justify-end">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-500 bg-white/80 px-3 py-1 rounded-full border border-slate-200/60 shadow-2xs">
-                <span>Scrolls Left to Right</span>
-                <ArrowRight size={13} className="text-emerald-600" />
+                <ArrowLeft size={13} className="text-emerald-600" />
+                <span>Scrolls Right to Left</span>
               </div>
             </div>
 
@@ -356,8 +354,7 @@ export default function CertificateList() {
                 style={{ width: "max-content" }}
               >
                 {displayCertificates.map((cert, index) => {
-                  const originalIndex = filteredCertificates.length - 1 - index;
-                  const isCurrent = activeIndex === originalIndex;
+                  const isCurrent = activeIndex === index;
 
                   return (
                     <div
@@ -376,11 +373,11 @@ export default function CertificateList() {
                         icon={cert.icon}
                         image={cert.image}
                         url={cert.url}
-                        index={originalIndex}
+                        index={index}
                         Skills={cert.Skills}
                         Description={cert.Description}
                         onClick={() => setSelectedCert(cert)}
-                        priority={originalIndex < 2}
+                        priority={index < 2}
                       />
                     </div>
                   );
