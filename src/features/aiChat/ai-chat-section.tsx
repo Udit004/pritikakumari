@@ -5,9 +5,7 @@ import { motion } from "framer-motion";
 import { ChevronDown, Plus, Send, Sparkles, UserRound, X } from "lucide-react";
 import { aiChatData } from "./data";
 import { useAiChat } from "./use-ai-chat";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import { AnimatedCustomIcon, AnimatedTextIcon } from "./animated-icons";
+import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
@@ -50,29 +48,7 @@ function SkeletonMessage() {
 export function AiChatSection() {
   const [isOpen, setIsOpen] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
-  const [showCustomAnim, setShowCustomAnim] = useState(false);
   const { play } = useSound();
-  
-  const buttonRef = useRef<HTMLButtonElement>(null);
-
-  useGSAP(() => {
-    if (!buttonRef.current) return;
-
-    const tl = gsap.timeline({ repeat: -1, repeatDelay: 6 });
-
-    tl.to(buttonRef.current, { rotationY: 90, duration: 0.8, ease: "power1.in" })
-      .call(() => {
-          setShowCustomAnim(true);
-      })
-      .to(buttonRef.current, { rotationY: 0, duration: 0.8, ease: "power1.out" })
-      .to({}, { duration: 3 })
-      .to(buttonRef.current, { rotationY: -90, duration: 0.8, ease: "power1.in" })
-      .call(() => {
-          setShowCustomAnim(false);
-      })
-      .to(buttonRef.current, { rotationY: 0, duration: 0.8, ease: "power1.out" });
-
-  }, { scope: buttonRef });
 
   const {
     messages,
@@ -162,7 +138,6 @@ export function AiChatSection() {
   return (
     <>
       <button
-        ref={buttonRef}
         type="button"
         onClick={() => {
           play("click");
@@ -170,17 +145,14 @@ export function AiChatSection() {
           setIsOpen(true);
         }}
         aria-label="Open AI chat"
-        className="fixed bottom-5 right-5 z-50 flex cursor-pointer items-center justify-center gap-2 rounded-full border border-emerald-200 bg-black text-sm font-semibold text-white shadow-[0_18px_40px_rgba(0,0,0,0.18)] transition hover:scale-105 hover:bg-black sm:bottom-6 sm:right-6 w-[124px] h-[48px]"
+        className="fixed bottom-4 right-4 z-50 flex h-20 w-20 cursor-pointer items-center justify-center bg-transparent transition hover:scale-105 sm:bottom-5 sm:right-5 sm:h-24 sm:w-24"
       >
-        {showCustomAnim ? (
-            <div className="w-full h-full flex items-center justify-center pointer-events-none py-1">
-                <AnimatedCustomIcon />
-            </div>
-        ) : (
-            <div className="w-full h-full flex items-center justify-center pointer-events-none">
-                <AnimatedTextIcon />
-            </div>
-        )}
+        <DotLottieReact
+          src="/animations/ai_section/marcos-launcher-idle.lottie"
+          loop
+          autoplay
+          className="h-full w-full pointer-events-none drop-shadow-[0_12px_24px_rgba(0,0,0,0.18)]"
+        />
       </button>
 
       {isOpen ? (
