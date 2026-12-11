@@ -139,9 +139,9 @@ export function Header() {
     }, [navLinks]);
 
     return (
-        <header className="fixed left-0 right-0 top-0 z-50 transition-all duration-300">
+        <header className={`fixed left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'top-2' : 'top-4'}`}>
             <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 transition-all duration-300 overflow-hidden ${isScrolled ? 'bg-white/90 backdrop-blur-md shadow-lg rounded-2xl' : 'bg-transparent'}`}>
-                <div className={`flex items-center justify-between transition-all duration-500 ease-in-out py-3`}>
+                <div className={`flex items-center justify-between transition-all duration-500 ease-in-out py-1.5`}>
 
                     {/* Logo */}
                     <Link
@@ -150,27 +150,27 @@ export function Header() {
                             setActiveSection("hero");
                             window.scrollTo({ top: 0, behavior: "smooth" });
                         }}
-                        className="flex items-center gap-3 group"
+                        className="flex items-center gap-2.5 group"
                     >
-                        <div className="relative flex items-center justify-center h-10 w-10 overflow-hidden rounded-full transition-transform duration-300 group-hover:scale-105 bg-white shadow-sm border border-slate-100 p-1">
+                        <div className="relative flex items-center justify-center h-8 w-8 overflow-hidden rounded-full transition-transform duration-300 group-hover:scale-105 bg-white shadow-sm border border-slate-100 p-0.5">
                             <Image
                                 src="/assests/images/PK%20leaf%20logo%20%E2%80%94%20vector%20SVG.svg"
                                 alt="Pritika Kumari Logo"
-                                width={36}
-                                height={36}
+                                width={28}
+                                height={28}
                                 unoptimized
                                 priority
                                 className="object-contain"
                             />
                         </div>
-                        <div className="hidden sm:block">
-                            <p className="text-sm font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">Pritika Kumari</p>
-                            <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-600">HR Professional</p>
+                        <div className="hidden sm:block leading-tight">
+                            <p className="text-xs font-bold text-slate-900 group-hover:text-emerald-700 transition-colors leading-tight">Pritika Kumari</p>
+                            <p className="text-[9px] font-bold uppercase tracking-widest text-emerald-600 leading-tight">HR Professional</p>
                         </div>
                     </Link>
 
                     {/* Desktop Navigation */}
-                    <nav className="hidden lg:flex items-center px-2 py-1.5 transition-all duration-500 bg-transparent" aria-label="Primary navigation">
+                    <nav className="hidden lg:flex items-center px-1.5 py-0.5 transition-all duration-500 bg-transparent" aria-label="Primary navigation">
                         {navLinks.map((link) => {
                             const isActive = activeSection === link.id;
                             return (
@@ -185,7 +185,7 @@ export function Header() {
                                         }
                                     }}
                                     className={`
-                                        relative px-4 py-2 text-[13px] font-semibold transition-colors duration-300 rounded-full
+                                        relative px-3.5 py-1.5 text-[13px] font-semibold transition-colors duration-300 rounded-full
                                         ${isActive
                                             ? "text-emerald-400"
                                             : "text-slate-500 hover:text-slate-900 hover:bg-slate-100/50"
@@ -217,7 +217,7 @@ export function Header() {
                             onMouseEnter={() => handleHoverEnter(desktopConnectRef)}
                             onMouseLeave={() => handleHoverLeave(desktopConnectRef)}
                             onClick={() => handleConnectClick(desktopConnectRef)}
-                            className="hidden lg:inline-flex relative overflow-hidden items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-xs font-bold tracking-wide text-white transition-colors hover:bg-slate-800 shadow-sm"
+                            className="hidden lg:inline-flex relative overflow-hidden items-center gap-1.5 rounded-full bg-slate-900 px-4 py-1.5 text-xs font-bold tracking-wide text-white transition-colors hover:bg-slate-800 shadow-sm"
                         >
                             <div className="glass-shine absolute inset-0 -translate-x-[200%] skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent w-full pointer-events-none" />
                             <UserRound className="connect-icon h-3.5 w-3.5 text-emerald-400 relative z-10" aria-hidden="true" />
@@ -226,7 +226,7 @@ export function Header() {
 
                         <button
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                            className={`lg:hidden inline-flex items-center justify-center rounded-full p-2.5 transition-colors ${isMobileMenuOpen ? 'bg-slate-100 text-slate-900' : 'text-slate-700 bg-white/50 backdrop-blur-md shadow-sm border border-slate-200 hover:bg-white'}`}
+                            className={`lg:hidden inline-flex items-center justify-center rounded-full p-2 transition-colors ${isMobileMenuOpen ? 'bg-slate-100 text-slate-900' : 'text-slate-700 bg-white/50 backdrop-blur-md shadow-sm border border-slate-200 hover:bg-white'}`}
                             aria-label="Toggle mobile menu"
                         >
                             {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
