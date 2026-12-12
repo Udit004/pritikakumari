@@ -140,7 +140,7 @@ export function Header() {
 
     return (
         <header className={`fixed left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'top-2' : 'top-4'}`}>
-            <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 transition-all duration-300 overflow-hidden ${isScrolled ? 'bg-white/90 backdrop-blur-md shadow-lg rounded-2xl' : 'bg-transparent'}`}>
+            <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 transition-all duration-300 bg-transparent ${isScrolled ? 'lg:bg-white/90 lg:backdrop-blur-md lg:shadow-lg lg:rounded-2xl lg:overflow-hidden' : ''}`}>
                 <div className={`flex items-center justify-between transition-all duration-500 ease-in-out py-1.5`}>
 
                     {/* Logo */}
@@ -152,7 +152,7 @@ export function Header() {
                         }}
                         className="flex items-center gap-2.5 group"
                     >
-                        <div className="relative flex items-center justify-center h-8 w-8 overflow-hidden rounded-full transition-transform duration-300 group-hover:scale-105 bg-white shadow-sm border border-slate-100 p-0.5">
+                        <div className="relative flex items-center justify-center h-10 w-10 lg:h-8 lg:w-8 overflow-hidden rounded-full transition-transform duration-300 group-hover:scale-105 bg-white/55 backdrop-blur-xl border border-white/60 shadow-[0_8px_24px_rgba(15,23,42,0.08)] ring-1 ring-black/5 p-1 lg:bg-white lg:backdrop-blur-none lg:shadow-sm lg:border-slate-100 lg:ring-0 lg:p-0.5">
                             <Image
                                 src="/assests/images/PK%20leaf%20logo%20%E2%80%94%20vector%20SVG.svg"
                                 alt="Pritika Kumari Logo"
@@ -163,7 +163,7 @@ export function Header() {
                                 className="object-contain"
                             />
                         </div>
-                        <div className="hidden sm:block leading-tight">
+                        <div className="hidden lg:block leading-tight">
                             <p className="text-xs font-bold text-slate-900 group-hover:text-emerald-700 transition-colors leading-tight">Pritika Kumari</p>
                             <p className="text-[9px] font-bold uppercase tracking-widest text-emerald-600 leading-tight">HR Professional</p>
                         </div>
@@ -207,9 +207,11 @@ export function Header() {
                     </nav>
 
                     {/* Desktop CTA, Sound Toggle & Mobile Toggle */}
-                    <div className="flex items-center gap-2 lg:gap-2">
+                    <div className="flex items-center gap-1 lg:gap-2 rounded-full bg-white/55 backdrop-blur-xl border border-white/60 shadow-[0_8px_24px_rgba(15,23,42,0.08)] ring-1 ring-black/5 px-1.5 py-1 lg:bg-transparent lg:backdrop-blur-none lg:border-0 lg:shadow-none lg:ring-0 lg:p-0">
                         {/* Sound toggle — visible on all breakpoints */}
                         <SoundToggle />
+
+                        <span className="h-4 w-px bg-slate-900/10 lg:hidden" aria-hidden="true" />
 
                         <Link
                             ref={desktopConnectRef}
@@ -226,7 +228,7 @@ export function Header() {
 
                         <button
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                            className={`lg:hidden inline-flex items-center justify-center rounded-full p-2 transition-colors ${isMobileMenuOpen ? 'bg-slate-100 text-slate-900' : 'text-slate-700 bg-white/50 backdrop-blur-md shadow-sm border border-slate-200 hover:bg-white'}`}
+                            className={`lg:hidden inline-flex items-center justify-center rounded-full p-1.5 transition-colors ${isMobileMenuOpen ? 'bg-slate-900/10 text-slate-900' : 'text-slate-800 hover:bg-white/60'}`}
                             aria-label="Toggle mobile menu"
                         >
                             {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
