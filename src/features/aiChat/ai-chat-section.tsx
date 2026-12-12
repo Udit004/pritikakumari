@@ -2,10 +2,10 @@
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ChevronDown, Plus, Send, Sparkles, UserRound, X } from "lucide-react";
+import { ChevronDown, Plus, Send, UserRound, X } from "lucide-react";
 import { aiChatData } from "./data";
 import { useAiChat } from "./use-ai-chat";
-import { DotLottieReact } from "@lottiefiles/dotlottie-react";
+import { AiLauncherAnimation } from "./ai-launcher-animation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
@@ -147,12 +147,7 @@ export function AiChatSection() {
         aria-label="Open AI chat"
         className="fixed bottom-4 right-4 z-50 flex h-20 w-20 cursor-pointer items-center justify-center bg-transparent transition hover:scale-105 sm:bottom-5 sm:right-5 sm:h-24 sm:w-24"
       >
-        <DotLottieReact
-          src="/animations/ai_section/marcos-launcher-idle.lottie"
-          loop
-          autoplay
-          className="h-full w-full pointer-events-none drop-shadow-[0_12px_24px_rgba(0,0,0,0.18)]"
-        />
+        <AiLauncherAnimation />
       </button>
 
       {isOpen ? (
@@ -176,14 +171,13 @@ export function AiChatSection() {
             <div className="flex items-center justify-between gap-3 border-b border-emerald-200/80 bg-white/55 px-4 py-3 sm:px-5">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <div className="inline-flex h-8 w-8 items-center justify-center rounded-2xl border border-emerald-200 bg-black text-emerald-400 shadow-sm">
-                    <Sparkles className="h-4 w-4" />
+                  <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center">
+                    <AiLauncherAnimation />
                   </div>
                   <div className="min-w-0">
                     <p id="ai-chat-title" className="truncate text-sm font-semibold text-black">
                       {aiChatData.title}
                     </p>
-                    <p className="truncate text-xs text-black/70">Tap the plus icon for starter prompts</p>
                   </div>
                 </div>
               </div>
@@ -212,9 +206,9 @@ export function AiChatSection() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.25 }}
-                    className="mb-6 flex h-16 w-16 items-center justify-center rounded-3xl border border-emerald-200 bg-black text-emerald-400 shadow-[0_18px_40px_rgba(0,0,0,0.16)]"
+                    className="mb-4 flex h-24 w-24 items-center justify-center"
                   >
-                    <Sparkles className="h-7 w-7" />
+                    <AiLauncherAnimation />
                   </motion.div>
 
                   <motion.h2
