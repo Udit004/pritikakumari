@@ -3,7 +3,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect, useMemo, useRef } from "react";
-import { UserRound, Menu, X } from "lucide-react";
+import {
+    UserRound,
+    Menu,
+    X,
+    Home,
+    Layers,
+    Briefcase,
+    LayoutGrid,
+    Award,
+    GraduationCap,
+    FileText,
+    ExternalLink,
+    ChevronRight,
+} from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { motion } from "framer-motion";
@@ -56,14 +69,14 @@ export function Header() {
 
     const navLinks = useMemo(
         () => [
-            { label: "Home", href: "#hero", id: "hero" },
-            { label: "About", href: "#about", id: "about" },
-            { label: "Skills", href: "#skills", id: "skills" },
-            { label: "Experience", href: "#experience", id: "experience" },
-            { label: "Projects", href: "#projects", id: "projects" },
-            { label: "Certificates", href: "#certificates", id: "certificates" },
-            { label: "Education", href: "#education", id: "education" },
-            { label: "Resume", href: "#resume", id: "resume" },
+            { label: "Home", href: "#hero", id: "hero", icon: Home },
+            { label: "About", href: "#about", id: "about", icon: UserRound },
+            { label: "Skills", href: "#skills", id: "skills", icon: Layers },
+            { label: "Experience", href: "#experience", id: "experience", icon: Briefcase },
+            { label: "Projects", href: "#projects", id: "projects", icon: LayoutGrid },
+            { label: "Certificates", href: "#certificates", id: "certificates", icon: Award },
+            { label: "Education", href: "#education", id: "education", icon: GraduationCap },
+            { label: "Resume", href: "#resume", id: "resume", icon: FileText, externalHint: true },
             // { label: "Contact", href: "#contact", id: "contact" },
         ],
         []
@@ -81,65 +94,50 @@ export function Header() {
     }, []);
 
     useEffect(() => {
-        const observedIds = new Set<string>();
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                const visibleSections = entries
-                    .filter((entry) => entry.isIntersecting)
-                    .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-                if (visibleSections.length > 0) {
-                    setActiveSection(visibleSections[0].target.id);
-                }
-            },
-            {
-                root: null,
-                threshold: [0.15, 0.35, 0.6],
-                rootMargin: "-18% 0px -45% 0px",
+        const detectActiveSection = () => {
+            if (window.scrollY < 40) {
+                setActiveSection("hero");
+                return;
             }
-        );
 
-        const observeSections = () => {
-            navLinks.forEach((link) => {
-                const element = document.getElementById(link.id);
-                if (element && !observedIds.has(link.id)) {
-                    observer.observe(element);
-                    observedIds.add(link.id);
+            const anchorY = window.innerHeight * 0.38;
+            let currentId: string | null = null;
+
+            for (const link of navLinks) {
+                const el = document.getElementById(link.id);
+                if (!el) continue;
+                const rect = el.getBoundingClientRect();
+                if (rect.top <= anchorY) {
+                    currentId = link.id;
                 }
-            });
+            }
+
+            if (currentId) {
+                setActiveSection(currentId);
+            }
         };
-
-        observeSections();
-
-        const mutationObserver = new MutationObserver(() => {
-            observeSections();
-        });
-
-        mutationObserver.observe(document.body, {
-            childList: true,
-            subtree: true,
-        });
 
         const syncFromHash = () => {
             const hash = window.location.hash.replace("#", "");
             if (hash && navLinks.some((link) => link.id === hash)) {
                 setActiveSection(hash);
+            } else {
+                detectActiveSection();
             }
         };
 
+        window.addEventListener("scroll", detectActiveSection, { passive: true });
         window.addEventListener("hashchange", syncFromHash);
         syncFromHash();
 
         return () => {
+            window.removeEventListener("scroll", detectActiveSection);
             window.removeEventListener("hashchange", syncFromHash);
-            mutationObserver.disconnect();
-            observer.disconnect();
         };
-    }, [navLinks]);
+    }, [navLinks, isMobileMenuOpen]);
 
     return (
-        <header className={`fixed left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'top-2' : 'top-4'}`}>
+        <header className={`fixed left-0 right-0 transition-all duration-300 ${isMobileMenuOpen ? 'z-[60]' : 'z-50'} ${isScrolled ? 'top-2' : 'top-4'}`}>
             <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 transition-all duration-300 bg-transparent ${isScrolled ? 'lg:bg-white/90 lg:backdrop-blur-md lg:shadow-lg lg:rounded-2xl lg:overflow-hidden' : ''}`}>
                 <div className={`flex items-center justify-between transition-all duration-500 ease-in-out py-1.5`}>
 
@@ -239,25 +237,45 @@ export function Header() {
 
             {/* Mobile Menu Overlay */}
             <div
-                className={`fixed inset-0 z-40 bg-slate-900/20 backdrop-blur-sm transition-all duration-300 lg:hidden ${isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}
+                className={`fixed inset-0 z-[60] bg-slate-900/25 backdrop-blur-sm transition-all duration-300 lg:hidden ${isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}
                 onClick={() => setIsMobileMenuOpen(false)}
             />
 
             {/* Mobile Menu Drawer */}
             <nav
-                className={`fixed right-0 top-0 z-50 h-dvh w-[85vw] max-w-[320px] bg-white shadow-2xl transition-transform duration-300 ease-out lg:hidden flex flex-col ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
+                className={`fixed right-0 top-0 z-[70] h-dvh w-[82vw] max-w-[310px] rounded-l-3xl bg-gradient-to-b from-white via-[#F6FDF9] to-[#E3F9EE] shadow-2xl transition-transform duration-300 ease-out lg:hidden flex flex-col overflow-hidden ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
                 aria-label="Mobile navigation"
             >
-                <div className="flex shrink-0 items-center justify-between px-6 py-5 border-b border-slate-100">
-                    <p className="text-sm font-bold tracking-wide text-slate-900 uppercase">Menu</p>
-                    <button onClick={() => setIsMobileMenuOpen(false)} className="rounded-full p-2 -mr-2 text-slate-500 hover:bg-slate-100 transition-colors">
+                <div className="flex shrink-0 items-center justify-between px-5 pt-5 pb-3.5 border-b border-emerald-900/5">
+                    <div className="flex items-center gap-2.5">
+                        <div className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-1 shadow-sm border border-emerald-100">
+                            <Image
+                                src="/assests/images/PK%20leaf%20logo%20%E2%80%94%20vector%20SVG.svg"
+                                alt="Pritika Kumari Logo"
+                                width={28}
+                                height={28}
+                                unoptimized
+                                className="object-contain"
+                            />
+                        </div>
+                        <div className="leading-tight">
+                            <p className="text-sm font-bold text-slate-900">Pritika Kumari</p>
+                            <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-600">HR Professional</p>
+                        </div>
+                    </div>
+                    <button
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        aria-label="Close mobile menu"
+                        className="rounded-full p-2 -mr-1 text-slate-500 hover:bg-emerald-100/50 transition-colors"
+                    >
                         <X className="h-5 w-5" />
                     </button>
                 </div>
 
-                <div className="flex flex-col gap-1.5 p-6 overflow-y-auto">
+                <div className="flex flex-col gap-1 px-4 py-4 overflow-y-auto">
                     {navLinks.map((link) => {
                         const isActive = activeSection === link.id;
+                        const Icon = link.icon;
                         return (
                             <Link
                                 key={link.id}
@@ -271,28 +289,36 @@ export function Header() {
                                     }
                                 }}
                                 className={`
-                                relative px-4 py-3.5 text-sm font-semibold transition-colors duration-200 rounded-xl
+                                relative flex items-center gap-3.5 px-4 py-2.5 text-[15px] transition-colors duration-200 rounded-full
                                 ${isActive
-                                        ? "text-emerald-800 border-transparent"
-                                        : "text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-transparent"
+                                        ? "text-slate-950 font-bold"
+                                        : "text-slate-800 font-semibold hover:bg-emerald-100/40"
                                     }
                             `}
                             >
                                 {isActive && (
                                     <motion.div
                                         layoutId="mobile-active-pill"
-                                        className="absolute inset-0 bg-emerald-50 border border-emerald-100/50 rounded-xl"
+                                        className="absolute inset-0 bg-[#CCF5E4] rounded-full"
                                         transition={{ type: "spring", stiffness: 350, damping: 30 }}
                                         style={{ zIndex: 0 }}
                                     />
                                 )}
+                                <Icon
+                                    className={`relative z-10 h-[18px] w-[18px] shrink-0 ${
+                                        isActive ? "text-emerald-800" : "text-slate-700"
+                                    }`}
+                                />
                                 <span className="relative z-10">{link.label}</span>
+                                {link.externalHint && (
+                                    <ExternalLink className="relative z-10 h-3.5 w-3.5 text-slate-600 ml-0.5" />
+                                )}
                             </Link>
                         );
                     })}
                 </div>
 
-                <div className="mt-auto p-6 border-t border-slate-100 bg-slate-50">
+                <div className="mt-auto pt-2">
                     <Link
                         ref={mobileConnectRef}
                         href="#contact"
@@ -300,13 +326,56 @@ export function Header() {
                         onMouseLeave={() => handleHoverLeave(mobileConnectRef)}
                         onClick={() => {
                             handleConnectClick(mobileConnectRef);
-                            setTimeout(() => setIsMobileMenuOpen(false), 200); // Slight delay to see the bounce
+                            setTimeout(() => setIsMobileMenuOpen(false), 200);
                         }}
-                        className="inline-flex relative overflow-hidden w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3.5 text-sm font-bold text-white transition-colors hover:bg-slate-800 shadow-sm"
+                        className="group relative flex h-[136px] w-full items-end overflow-hidden rounded-t-2xl bg-[#0B1C28] px-5 pb-5 shadow-lg transition-transform active:scale-[0.99]"
                     >
-                        <div className="glass-shine absolute inset-0 -translate-x-[150%] skew-x-12 bg-gradient-to-r from-transparent via-white/20 to-transparent w-full pointer-events-none" />
-                        <UserRound className="connect-icon h-4 w-4 text-emerald-400 relative z-10" />
-                        <span className="text-emerald-400 relative z-10">Let&apos;s Connect</span>
+                        {/* Subtle ambient radial glow & decorative curve */}
+                        <div
+                            className="pointer-events-none absolute inset-0"
+                            style={{
+                                background:
+                                    "radial-gradient(circle at 80% 35%, rgba(16, 185, 129, 0.16) 0%, transparent 60%)",
+                            }}
+                        />
+                        <svg
+                            viewBox="0 0 280 136"
+                            fill="none"
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 h-full w-full opacity-55"
+                        >
+                            <path
+                                d="M-10 46 C 65 52, 125 24, 195 10 C 235 3, 265 8, 290 24"
+                                stroke="#10B981"
+                                strokeWidth="1"
+                                strokeOpacity="0.45"
+                            />
+                        </svg>
+
+                        {/* Left CTA Text */}
+                        <div className="relative z-10 flex flex-col items-start">
+                            <span className="text-[19px] font-bold leading-tight text-emerald-400">
+                                Let&apos;s
+                            </span>
+                            <div className="flex items-center gap-2">
+                                <span className="text-[19px] font-bold leading-tight text-emerald-400">
+                                    Connect
+                                </span>
+                                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 text-white shadow-sm transition-transform duration-300 group-hover:translate-x-0.5">
+                                    <ChevronRight className="h-3.5 w-3.5 stroke-[2.5]" />
+                                </span>
+                            </div>
+                        </div>
+
+                        {/* Right Zoomed Hero Portrait (upper body only, clipping table, laptop & chair) */}
+                        <Image
+                            src="/assests/images/hero/heroImage.svg"
+                            alt="Pritika Kumari"
+                            width={280}
+                            height={280}
+                            unoptimized
+                            className="pointer-events-none select-none absolute -right-8 -top-3 w-[265px] h-auto max-w-none"
+                        />
                     </Link>
                 </div>
             </nav>
