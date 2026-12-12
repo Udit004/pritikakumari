@@ -6,7 +6,7 @@ import { SingleSkillCardData } from "./types";
 import { SingleSkillCardFront } from "./SingleSkillCardFront";
 import { SingleSkillCardBack } from "./SingleSkillCardBack";
 import { useSound } from "@/components/SoundProvider";
-import { ChevronLeft, ChevronRight, Pause, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface MobileSkillsDeckProps {
   skillCards: SingleSkillCardData[];
@@ -284,28 +284,7 @@ export function MobileSkillsDeck({ skillCards }: MobileSkillsDeckProps) {
       onMouseUp={handleInteractionEnd}
     >
       {/* ── Status Header Indicator ── */}
-      <div className="flex items-center justify-between w-full max-w-sm px-6 mb-3">
-        {/* Play/Pause state pill */}
-        <div
-          className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-colors duration-300 ${
-            isPaused
-              ? "bg-amber-500/15 text-amber-700 border border-amber-500/30"
-              : "bg-emerald-500/15 text-emerald-700 border border-emerald-500/30"
-          }`}
-        >
-          {isPaused ? (
-            <>
-              <Pause className="w-3 h-3 text-amber-600" />
-              <span>Paused · Release to resume</span>
-            </>
-          ) : (
-            <>
-              <Sparkles className="w-3 h-3 text-emerald-600 animate-pulse" />
-              <span>Auto Domino Flip · Hold to pause</span>
-            </>
-          )}
-        </div>
-
+      <div className="flex items-center justify-end w-full max-w-sm px-6 mb-3">
         {/* Card Counter */}
         <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/90 border border-slate-200/80 shadow-2xs text-xs font-mono font-bold text-slate-700">
           <span className="text-emerald-600">

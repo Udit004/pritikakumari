@@ -8,8 +8,6 @@ import { useSound } from "@/components/SoundProvider";
 import {
   ChevronLeft,
   ChevronRight,
-  Pause,
-  Sparkles,
   BadgeCheck,
   ExternalLink,
   ArrowRight,
@@ -242,27 +240,6 @@ export function MobileCertificatesDeck({
       onMouseDown={handleInteractionStart}
       onMouseUp={handleInteractionEnd}
     >
-        {/* Play/Pause state pill */}
-        <div
-          className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-colors duration-300 ${
-            isPaused
-              ? "bg-amber-500/15 text-amber-700 border border-amber-500/30"
-              : "bg-emerald-500/15 text-emerald-700 border border-emerald-500/30"
-          }`}
-        >
-          {isPaused ? (
-            <>
-              <Pause className="w-3 h-3 text-amber-600" />
-              <span>Paused · Release to resume</span>
-            </>
-          ) : (
-            <>
-              <Sparkles className="w-3 h-3 text-emerald-600 animate-pulse" />
-              <span>Auto Moving · Hold to pause</span>
-            </>
-          )}
-        </div>
-
       {/* ── Horizontal Track Stage ── */}
       <div className="relative w-full overflow-hidden py-3 flex items-center justify-start">
         {/* Soft edge fade masks */}
@@ -485,10 +462,6 @@ export function MobileCertificatesDeck({
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>
-
-      <p className="text-[11px] font-mono text-slate-400 mt-2 text-center">
-        Tap any certificate to view credential details
-      </p>
     </div>
   );
 }
