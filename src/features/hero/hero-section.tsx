@@ -173,7 +173,7 @@ export function HeroSection() {
                 alt={`${heroData.name} - Professional Overview`}
                 priority
                 fetchPriority="high"
-                sizes="(min-width: 1024px) 50vw, (min-width: 640px) 70vw, 95vw"
+                sizes="(min-width: 1024px) 48vw, (min-width: 640px) 60vw, 340px"
                 fill
                 className="object-contain object-center"
             />

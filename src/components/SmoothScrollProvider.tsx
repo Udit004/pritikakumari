@@ -21,12 +21,13 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 
     let resizeTimer: ReturnType<typeof setTimeout> | undefined;
     const handleRefresh = () => {
+      if (ScrollTrigger.getAll().length === 0) return;
       ScrollTrigger.sort();
       ScrollTrigger.refresh();
     };
     const scheduleRefresh = () => {
       if (resizeTimer) clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(handleRefresh, 150);
+      resizeTimer = setTimeout(handleRefresh, 200);
     };
 
     window.addEventListener("load", handleRefresh);
@@ -36,8 +37,8 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     resizeObserver.observe(document.body);
 
     // Refresh after dynamic sections hydrate
-    const t1 = setTimeout(handleRefresh, 300);
-    const t2 = setTimeout(handleRefresh, 1000);
+    const t1 = setTimeout(handleRefresh, 600);
+    const t2 = setTimeout(handleRefresh, 1500);
 
     if (prefersReducedMotion) {
       const handleScroll = () => ScrollTrigger.update();

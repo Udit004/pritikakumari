@@ -82,7 +82,7 @@ export function LazySection({
           observer.disconnect();
         }
       },
-      { rootMargin: "450px 0px" }
+      { rootMargin: "120px 0px" }
     );
 
     observer.observe(el);
