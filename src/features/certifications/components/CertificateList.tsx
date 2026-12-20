@@ -377,7 +377,6 @@ export default function CertificateList() {
                         Skills={cert.Skills}
                         Description={cert.Description}
                         onClick={() => setSelectedCert(cert)}
-                        priority={index < 2}
                       />
                     </div>
                   );
@@ -452,7 +451,6 @@ export default function CertificateList() {
                       Skills={cert.Skills}
                       Description={cert.Description}
                       onClick={() => setSelectedCert(cert)}
-                      priority
                     />
                   </div>
                 ))}

@@ -582,8 +582,8 @@ export function SkillsSection() {
                 alt="Skills Overview Illustration"
                 width={500}
                 height={500}
+                loading="lazy"
                 className="w-full h-auto max-h-[140px] md:max-h-[200px] lg:max-h-[220px] object-contain rounded-xl drop-shadow-sm"
-                priority
               />
             </div>
           </div>

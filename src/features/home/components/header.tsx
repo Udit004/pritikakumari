@@ -369,11 +369,11 @@ export function Header() {
 
                         {/* Right Zoomed Hero Portrait (upper body only, clipping table, laptop & chair) */}
                         <Image
-                            src="/assests/images/hero/heroImage.svg"
+                            src="/assests/images/hero/heroImage.png"
                             alt="Pritika Kumari"
                             width={280}
                             height={280}
-                            unoptimized
+                            loading="lazy"
                             className="pointer-events-none select-none absolute -right-8 -top-3 w-[265px] h-auto max-w-none"
                         />
                     </Link>

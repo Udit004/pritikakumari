@@ -305,8 +305,8 @@ export function MobileCertificatesDeck({
                       alt={cert.title}
                       fill
                       sizes="300px"
+                      loading="lazy"
                       className="object-contain p-2"
-                      priority={i < 4}
                     />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/5 via-transparent to-transparent pointer-events-none" />

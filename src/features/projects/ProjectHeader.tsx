@@ -86,8 +86,8 @@ export function ProjectHeader() {
             alt="Projects Header - Impact Through Data & People"
             width={600}
             height={600}
+            loading="lazy"
             className="w-full h-auto object-contain rounded-lg"
-            priority
           />
         </div>
       </div>

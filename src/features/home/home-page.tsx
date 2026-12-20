@@ -6,25 +6,39 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useLenis } from "@/components/SmoothScrollProvider";
+import { LazySection } from "@/components/LazySection";
 import { HeroSection } from "@/features/hero/hero-section";
-import { AboutSection } from "@/features/about";
-import { SkillsSection } from "@/features/skills";
-import { ExperienceSection } from "@/features/experience";
-import { ProjectsSection } from "@/features/projects";
-import { CertificationsSection } from "@/features/certifications/components/certifications-section";
-import { EducationSection } from "@/features/education";
-import { ResumeSection } from "@/features/resume";
-import { ContactSection } from "@/features/contact";
 import { Footer } from "@/features/home/components/footer";
 import { Header } from "./components/header";
+import { AiChatLauncher } from "@/features/aiChat/ai-chat-launcher";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
 }
 
-const AiChatSection = dynamic(
-  () => import("@/features/aiChat").then((mod) => mod.AiChatSection),
-  { ssr: false, loading: () => null }
+const AboutSection = dynamic(
+  () => import("@/features/about").then((mod) => mod.AboutSection)
+);
+const SkillsSection = dynamic(
+  () => import("@/features/skills").then((mod) => mod.SkillsSection)
+);
+const ExperienceSection = dynamic(
+  () => import("@/features/experience").then((mod) => mod.ExperienceSection)
+);
+const ProjectsSection = dynamic(
+  () => import("@/features/projects").then((mod) => mod.ProjectsSection)
+);
+const CertificationsSection = dynamic(
+  () => import("@/features/certifications/components/certifications-section").then((mod) => mod.CertificationsSection)
+);
+const EducationSection = dynamic(
+  () => import("@/features/education").then((mod) => mod.EducationSection)
+);
+const ResumeSection = dynamic(
+  () => import("@/features/resume").then((mod) => mod.ResumeSection)
+);
+const ContactSection = dynamic(
+  () => import("@/features/contact").then((mod) => mod.ContactSection)
 );
 
 export function HomePage() {
@@ -210,31 +224,47 @@ export function HomePage() {
       <HeroSection />
 
       {/* ── Scene 02: About Scene ── */}
-      <AboutSection />
+      <LazySection id="about">
+        <AboutSection />
+      </LazySection>
 
       {/* ── Scene 03: Skills Scene ── */}
-      <SkillsSection />
+      <LazySection id="skills">
+        <SkillsSection />
+      </LazySection>
 
       {/* ── Scene 04: Experience Scrollytelling Timeline ── */}
-      <ExperienceSection />
+      <LazySection id="experience">
+        <ExperienceSection />
+      </LazySection>
 
       {/* ── Scene 05: Projects Horizontal Showcase ── */}
-      <ProjectsSection />
+      <LazySection id="projects">
+        <ProjectsSection />
+      </LazySection>
 
       {/* ── Scene 06: Certifications Gallery ── */}
-      <CertificationsSection />
+      <LazySection id="certificates">
+        <CertificationsSection />
+      </LazySection>
 
       {/* ── Scene 07: Education Timeline ── */}
-      <EducationSection />
+      <LazySection id="education">
+        <EducationSection />
+      </LazySection>
 
       {/* ── Scene 08: Resume Showcase ── */}
-      <ResumeSection />
+      <LazySection id="resume">
+        <ResumeSection />
+      </LazySection>
 
       {/* ── Final Scene: Contact & Connect ── */}
-      <ContactSection />
+      <LazySection id="contact">
+        <ContactSection />
+      </LazySection>
 
       {/* ── Persistent Floating AI Chat Assistant ── */}
-      <AiChatSection />
+      <AiChatLauncher />
 
       {/* ── Footer ── */}
       <Footer />

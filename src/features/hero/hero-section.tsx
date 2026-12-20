@@ -169,10 +169,10 @@ export function HeroSection() {
     const rightPanel = (
         <div className="relative z-10 h-full w-full flex items-center justify-center">
             <Image
-                src="/assests/images/hero/heroImage.svg"
+                src="/assests/images/hero/heroImage.png"
                 alt={`${heroData.name} - Professional Overview`}
                 priority
-                unoptimized
+                fetchPriority="high"
                 sizes="(min-width: 1024px) 50vw, (min-width: 640px) 70vw, 95vw"
                 fill
                 className="object-contain object-center"

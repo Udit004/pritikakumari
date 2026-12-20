@@ -115,8 +115,8 @@ export default function Header() {
                 alt="Certifications and Learning Journey"
                 width={600}
                 height={400}
+                loading="lazy"
                 className="w-full h-auto object-contain"
-                priority
               />
             </div>
           </motion.div>

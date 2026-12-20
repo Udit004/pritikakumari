@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import "highlight.js/styles/github.css";
 import { ChevronDown, Plus, Send, UserRound, X } from "lucide-react";
 import { aiChatData } from "./data";
 import { useAiChat } from "./use-ai-chat";
@@ -45,8 +46,8 @@ function SkeletonMessage() {
   );
 }
 
-export function AiChatSection() {
-  const [isOpen, setIsOpen] = useState(false);
+export function AiChatSection({ initialOpen = false }: { initialOpen?: boolean } = {}) {
+  const [isOpen, setIsOpen] = useState(initialOpen);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const { play } = useSound();
 

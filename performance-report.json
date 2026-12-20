@@ -1,0 +1,119 @@
+{
+  "generatedAt": "2026-12-20T21:55:00+05:30",
+  "framework": "Next.js 16.2.4 (App Router, Turbopack)",
+  "tooling": "Chrome Headless CDP + Node zlib",
+  "buildTimeSeconds": {
+    "before": 37.03,
+    "after": 21.99
+  },
+  "routes": {
+    "/": {
+      "desktop": {
+        "before": {
+          "fcpMs": 656,
+          "lcpMs": 2432,
+          "tbtMs": 728,
+          "longTasksCount": 11,
+          "cls": 0,
+          "ttfbMs": 129,
+          "domNodes": 4238,
+          "requestsCount": 55,
+          "totalTransferredKB": 2612.1,
+          "imageKB": 1351.2,
+          "scriptKB": 611.1,
+          "wasmOrLottieKB": 419.6
+        },
+        "after": {
+          "fcpMs": 460,
+          "lcpMs": 932,
+          "tbtMs": 0,
+          "longTasksCount": 0,
+          "cls": 0,
+          "ttfbMs": 128,
+          "domNodes": 437,
+          "requestsCount": 26,
+          "totalTransferredKB": 511.6,
+          "imageKB": 41.4,
+          "scriptKB": 272.4,
+          "wasmOrLottieKB": 0
+        }
+      },
+      "mobile_slow4g_4xcpu": {
+        "before": {
+          "fcpMs": 2188,
+          "lcpMs": 15464,
+          "tbtMs": 1532,
+          "longTasksCount": 20,
+          "cls": 0,
+          "ttfbMs": 150,
+          "domNodes": 4246,
+          "requestsCount": 56,
+          "totalTransferredKB": 2787.7,
+          "imageKB": 1526.5,
+          "scriptKB": 611.1,
+          "wasmOrLottieKB": 419.7
+        },
+        "after": {
+          "fcpMs": 1860,
+          "lcpMs": 1892,
+          "tbtMs": 287,
+          "longTasksCount": 6,
+          "cls": 0,
+          "ttfbMs": 150,
+          "domNodes": 437,
+          "requestsCount": 27,
+          "totalTransferredKB": 551.6,
+          "imageKB": 81.4,
+          "scriptKB": 272.4,
+          "wasmOrLottieKB": 0
+        }
+      }
+    },
+    "/HR_news": {
+      "desktop": {
+        "before": {
+          "fcpMs": 252,
+          "lcpMs": 252,
+          "tbtMs": 0,
+          "cls": 0,
+          "domNodes": 72,
+          "requestsCount": 22,
+          "totalTransferredKB": 622.5,
+          "hasMain": false
+        },
+        "after": {
+          "fcpMs": 208,
+          "lcpMs": 208,
+          "tbtMs": 0,
+          "cls": 0,
+          "domNodes": 67,
+          "requestsCount": 16,
+          "totalTransferredKB": 413.3,
+          "hasMain": true
+        }
+      },
+      "mobile_slow4g_4xcpu": {
+        "before": {
+          "fcpMs": 1204,
+          "lcpMs": 1204,
+          "tbtMs": 608,
+          "cls": 0.0014,
+          "domNodes": 72,
+          "requestsCount": 22,
+          "totalTransferredKB": 622.5,
+          "hasMain": false
+        },
+        "after": {
+          "fcpMs": 1248,
+          "lcpMs": 1248,
+          "tbtMs": 178,
+          "cls": 0,
+          "domNodes": 67,
+          "requestsCount": 16,
+          "totalTransferredKB": 413.3,
+          "hasMain": true
+        }
+      }
+    }
+  }
+}

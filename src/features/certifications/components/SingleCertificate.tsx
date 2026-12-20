@@ -36,8 +36,8 @@ export default function SingleCertificate() {
               alt={certificate.title} 
               width={1000}
               height={750}
+              loading="lazy"
               className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.03]"
-              priority
             />
           </div>
         </div>

@@ -81,8 +81,8 @@ export function ResumeSection() {
                 alt="Resume Header"
                 width={500}
                 height={500}
+                loading="lazy"
                 className="w-full h-auto object-contain rounded-xl"
-                priority
               />
             </div>
           </div>

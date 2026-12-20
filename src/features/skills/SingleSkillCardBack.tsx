@@ -25,7 +25,7 @@ export function SingleSkillCardBack({
           alt={`${skill.name} card artwork`}
           fill
           unoptimized
-          priority
+          loading="lazy"
           sizes="(max-width: 768px) 100vw, 360px"
           className="object-cover object-center scale-[1.25] pointer-events-none select-none"
         />

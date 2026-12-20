@@ -107,8 +107,8 @@ export function EducationSection() {
                 alt="Education Illustration"
                 width={600}
                 height={600}
+                loading="lazy"
                 className="w-full h-auto object-contain rounded-lg"
-                priority
               />
             </div>
           </div>
