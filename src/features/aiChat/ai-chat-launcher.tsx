@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Sparkles } from "lucide-react";
 import { useSound } from "@/components/SoundProvider";
 
@@ -18,6 +18,39 @@ export function AiChatLauncher() {
   const preload = useCallback(() => {
     void import("./ai-chat-section");
   }, []);
+
+  useEffect(() => {
+    if (loaded) {
+      return;
+    }
+
+    let idleId: number | undefined;
+    let timeoutId: number | undefined;
+
+    const scheduleIdleLoad = () => {
+      if (typeof window.requestIdleCallback === "function") {
+        idleId = window.requestIdleCallback(() => setLoaded(true), { timeout: 2000 });
+      } else {
+        timeoutId = window.setTimeout(() => setLoaded(true), 200);
+      }
+    };
+
+    if (document.readyState === "complete") {
+      scheduleIdleLoad();
+    } else {
+      window.addEventListener("load", scheduleIdleLoad, { once: true });
+    }
+
+    return () => {
+      window.removeEventListener("load", scheduleIdleLoad);
+      if (idleId !== undefined && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== undefined) {
+        window.clearTimeout(timeoutId);
+      }
+    };
+  }, [loaded]);
 
   if (loaded) {
     return <AiChatSection initialOpen={openOnMount} />;
