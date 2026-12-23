@@ -62,7 +62,7 @@ export function ResumeSection() {
           variants={itemVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, amount: 0.05 }}
         >
           {/* Left side: Text */}
           <div className="flex-1 space-y-6">
@@ -108,7 +108,7 @@ export function ResumeSection() {
           variants={itemVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, amount: 0.05 }}
         >
           <div className="flex items-center justify-between gap-3 border-b border-slate-200/70 bg-slate-50 px-5 py-4 sm:px-6">
             <div className="flex items-center gap-3">

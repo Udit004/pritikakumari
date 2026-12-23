@@ -75,24 +75,11 @@ body {
 }
 
 /* ── Hybrid Scrolling Architecture ── */
-.scene-stack-item {
-  position: relative;
-  width: 100%;
-  background-color: #f8faf9;
-}
-
-.scene-stack-item:not(:first-of-type) {
-  border-top-left-radius: 2rem;
-  border-top-right-radius: 2rem;
-  box-shadow: 0 -24px 60px -15px rgba(15, 23, 42, 0.12);
-}
-
 .scene-section {
   scroll-margin-top: 5rem;
   position: relative;
   width: 100%;
   min-height: 100svh;
-  background-color: #f8faf9;
 }
 
 /* Concise scenes that align as full viewports */

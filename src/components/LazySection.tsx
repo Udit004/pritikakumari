@@ -94,6 +94,14 @@ export function LazySection({
     };
   }, [id, isVisible]);
 
+  useEffect(() => {
+    if (!isVisible) return;
+    const raf = requestAnimationFrame(() => {
+      window.dispatchEvent(new Event("lazy-section-mounted"));
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [isVisible]);
+
   if (isVisible) {
     return <>{children}</>;
   }

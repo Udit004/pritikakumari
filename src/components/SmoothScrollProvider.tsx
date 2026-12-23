@@ -31,10 +31,8 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     };
 
     window.addEventListener("load", handleRefresh);
+    window.addEventListener("resize", scheduleRefresh, { passive: true });
     document.fonts?.ready.then(handleRefresh);
-
-    const resizeObserver = new ResizeObserver(scheduleRefresh);
-    resizeObserver.observe(document.body);
 
     if (prefersReducedMotion) {
       const handleScroll = () => ScrollTrigger.update();
@@ -42,7 +40,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       return () => {
         window.removeEventListener("scroll", handleScroll);
         window.removeEventListener("load", handleRefresh);
-        resizeObserver.disconnect();
+        window.removeEventListener("resize", scheduleRefresh);
         if (resizeTimer) clearTimeout(resizeTimer);
       };
     }
@@ -70,7 +68,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       lenis.destroy();
       lenisRef.current = null;
       window.removeEventListener("load", handleRefresh);
-      resizeObserver.disconnect();
+      window.removeEventListener("resize", scheduleRefresh);
       if (resizeTimer) clearTimeout(resizeTimer);
     };
   }, []);

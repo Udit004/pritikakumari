@@ -346,15 +346,13 @@ export function HeroSection() {
 
             <div className="mx-auto w-full max-w-7xl px-6 lg:px-8 relative z-10 lg:min-h-full">
                 <div className="relative flex min-h-[calc(100svh-7rem)] flex-col justify-center gap-10 lg:gap-0">
-                    <div className="absolute inset-y-6 right-0 -z-10 hidden w-[72vw] rounded-[3rem] bg-[radial-gradient(circle_at_18%_24%,rgba(167,243,208,0.38),transparent_34%),radial-gradient(circle_at_82%_28%,rgba(186,230,253,0.42),transparent_30%),linear-gradient(135deg,rgba(255,255,255,0.75),rgba(240,249,255,0.38))] blur-3xl lg:block" />
+                    <div className="absolute inset-y-6 right-0 -z-10 hidden w-[72vw] rounded-[3rem] bg-[radial-gradient(circle_at_18%_24%,rgba(167,243,208,0.32),transparent_42%),radial-gradient(circle_at_82%_28%,rgba(186,230,253,0.36),transparent_38%),linear-gradient(135deg,rgba(255,255,255,0.75),rgba(240,249,255,0.38))] lg:block" />
 
                     <div className="pointer-events-none relative z-10 w-full lg:absolute lg:-right-8 lg:top-1/2 lg:w-[76%] lg:-translate-y-1/2">
                         <div
                             ref={rightExitRef}
                             className="relative mx-auto h-[40vh] w-full max-w-170 sm:h-[46vh] lg:ml-30 lg:mr-0 lg:h-[72vh] lg:max-h-[640px] lg:max-w-200 will-change-transform"
                         >
-                            <div className="absolute -left-6 top-10 hidden h-28 w-28 rounded-full bg-emerald-300/30 blur-3xl lg:block" />
-                            <div className="absolute -right-8 bottom-12 hidden h-36 w-36 rounded-full bg-sky-300/30 blur-3xl lg:block" />
                             {rightPanel}
                         </div>
                     </div>

@@ -29,6 +29,14 @@ export const SingleSkillCard = forwardRef<HTMLDivElement, SingleSkillCardProps>(
       play("click");
     };
 
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        setManualFlipped((prev) => !prev);
+        play("click");
+      }
+    };
+
     const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
       if (!isInteractive || isMobile) return;
       const rect = e.currentTarget.getBoundingClientRect();
@@ -53,10 +61,15 @@ export const SingleSkillCard = forwardRef<HTMLDivElement, SingleSkillCardProps>(
     return (
       <div
         ref={ref}
+        role="button"
+        tabIndex={0}
+        aria-pressed={manualFlipped}
+        aria-label={`${card.skill.name} (${card.skill.masteryText}) — press Enter to flip card`}
         onClick={handleCardClick}
+        onKeyDown={handleKeyDown}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className={`single-skill-card-item select-none cursor-pointer group ${
+        className={`single-skill-card-item select-none cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 rounded-2xl ${
           isMobile ? "relative" : ""
         } ${className}`}
         style={style}

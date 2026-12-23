@@ -248,14 +248,14 @@ export function ProjectsSection() {
       {/* Background ambient lighting */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div
-          className="absolute top-1/4 -left-20 w-[500px] h-[500px] rounded-full opacity-20 blur-3xl"
+          className="absolute top-1/4 -left-20 w-[500px] h-[500px] rounded-full opacity-20"
           style={{
             background:
               "radial-gradient(circle, rgba(16, 185, 129, 0.35) 0%, transparent 68%)",
           }}
         />
         <div
-          className="absolute bottom-1/4 -right-20 w-[450px] h-[450px] rounded-full opacity-15 blur-3xl"
+          className="absolute bottom-1/4 -right-20 w-[450px] h-[450px] rounded-full opacity-15"
           style={{
             background:
               "radial-gradient(circle, rgba(45, 90, 108, 0.25) 0%, transparent 68%)",

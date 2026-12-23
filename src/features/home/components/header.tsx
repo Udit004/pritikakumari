@@ -82,20 +82,15 @@ export function Header() {
         []
     );
 
-    // Header.tsx - scroll detection
     useEffect(() => {
-        const handleScroll = () => {
-          const scrollY = window.scrollY ?? document.documentElement.scrollTop ?? document.body.scrollTop ?? 0;
-          setIsScrolled(scrollY > 20);
-        };
-        handleScroll(); // initial
-        window.addEventListener("scroll", handleScroll, { passive: true });
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
+        let rafId: number | null = null;
 
-    useEffect(() => {
-        const detectActiveSection = () => {
-            if (window.scrollY < 40) {
+        const updateHeaderOnScroll = () => {
+            rafId = null;
+            const scrollY = window.scrollY ?? document.documentElement.scrollTop ?? document.body.scrollTop ?? 0;
+            setIsScrolled(scrollY > 20);
+
+            if (scrollY < 40) {
                 setActiveSection("hero");
                 return;
             }
@@ -117,24 +112,30 @@ export function Header() {
             }
         };
 
+        const handleScroll = () => {
+            if (rafId !== null) return;
+            rafId = window.requestAnimationFrame(updateHeaderOnScroll);
+        };
+
         const syncFromHash = () => {
             const hash = window.location.hash.replace("#", "");
             if (hash && navLinks.some((link) => link.id === hash)) {
                 setActiveSection(hash);
             } else {
-                detectActiveSection();
+                updateHeaderOnScroll();
             }
         };
 
-        window.addEventListener("scroll", detectActiveSection, { passive: true });
+        window.addEventListener("scroll", handleScroll, { passive: true });
         window.addEventListener("hashchange", syncFromHash);
         syncFromHash();
 
         return () => {
-            window.removeEventListener("scroll", detectActiveSection);
+            window.removeEventListener("scroll", handleScroll);
             window.removeEventListener("hashchange", syncFromHash);
+            if (rafId !== null) window.cancelAnimationFrame(rafId);
         };
-    }, [navLinks, isMobileMenuOpen]);
+    }, [navLinks]);
 
     useEffect(() => {
         if (!isMobileMenuOpen) return;
