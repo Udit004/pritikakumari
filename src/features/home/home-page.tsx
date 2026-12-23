@@ -91,9 +91,9 @@ export function HomePage() {
       const goingDown = e.deltaY > 0;
       const tolerance = 14;
 
-      // Locate the section currently occupying the viewport center
+      // Locate the topmost section currently occupying the viewport center
       let currentIdx = -1;
-      for (let i = 0; i < sections.length; i++) {
+      for (let i = sections.length - 1; i >= 0; i--) {
         const rect = getOuterEl(sections[i]).getBoundingClientRect();
         if (rect.top <= midY && rect.bottom >= midY) {
           currentIdx = i;
@@ -128,10 +128,10 @@ export function HomePage() {
         e.preventDefault();
         e.stopPropagation();
         isTransitioning = true;
-        unlockAfterDelay(1100);
+        unlockAfterDelay(1600);
 
         lenis.scrollTo(targetY, {
-          duration: 0.9,
+          duration: 1.45,
           lock: true,
           force: true,
           easing: (t) => 1 - Math.pow(1 - t, 4),
@@ -150,10 +150,10 @@ export function HomePage() {
         e.preventDefault();
         e.stopPropagation();
         isTransitioning = true;
-        unlockAfterDelay(1100);
+        unlockAfterDelay(1600);
 
         lenis.scrollTo(targetY, {
-          duration: 0.9,
+          duration: 1.45,
           lock: true,
           force: true,
           easing: (t) => 1 - Math.pow(1 - t, 4),
@@ -178,33 +178,91 @@ export function HomePage() {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const sections = gsap.utils.toArray<HTMLElement>(
-          ".scene-section",
-          mainRef.current
-        );
+        const stackTriggers = new Map<HTMLElement, ScrollTrigger>();
 
-        // Snap only across section-to-section transition zones ("top bottom" -> "top top")
-        // so tall sections and internally pinned sections remain freely scrollable.
-        for (let i = 1; i < sections.length; i++) {
-          ScrollTrigger.create({
-            id: `section-slide-${sections[i].id || i}`,
-            trigger: sections[i],
-            start: "top bottom",
-            end: "top top",
-            refreshPriority: -1,
-            invalidateOnRefresh: true,
-            snap: {
-              snapTo: [0, 1],
-              directional: true,
-              duration: { min: 0.35, max: 0.7 },
-              delay: 0.08,
-              ease: "power2.inOut",
-            },
+        const syncStackedSections = () => {
+          if (!mainRef.current) return;
+          const items = gsap.utils.toArray<HTMLElement>(
+            ".scene-stack-item",
+            mainRef.current
+          );
+
+          items.forEach((item, i) => {
+            const z = 10 + i * 2;
+            item.style.zIndex = String(z);
+            if (item.parentElement?.classList.contains("pin-spacer")) {
+              item.parentElement.style.zIndex = String(z);
+            }
+
+            // Pin each permanent wrapper at its bottom so the next card slides up over it
+            if (
+              i < items.length - 1 &&
+              item.dataset.stackSkip !== "true" &&
+              !stackTriggers.has(item)
+            ) {
+              const st = ScrollTrigger.create({
+                id: `section-stack-${item.dataset.sectionId || i}`,
+                trigger: item,
+                start: "bottom bottom",
+                end: () => `+=${window.innerHeight}`,
+                pin: true,
+                pinSpacing: false,
+                refreshPriority: -1,
+                anticipatePin: 1,
+                invalidateOnRefresh: true,
+              });
+              stackTriggers.set(item, st);
+            }
+
+            // Dim the previous section as the next section card slides up over it
+            const nextItem = items[i + 1];
+            const dimOverlay = item.querySelector<HTMLElement>(":scope > .scene-dim-overlay");
+            if (nextItem && dimOverlay && !dimOverlay.dataset.dimBound) {
+              dimOverlay.dataset.dimBound = "true";
+              gsap.fromTo(
+                dimOverlay,
+                { opacity: 0 },
+                {
+                  opacity: 0.36,
+                  ease: "none",
+                  immediateRender: false,
+                  scrollTrigger: {
+                    trigger: nextItem,
+                    start: "top bottom",
+                    end: "top top",
+                    scrub: true,
+                    refreshPriority: -2,
+                    invalidateOnRefresh: true,
+                  },
+                }
+              );
+            }
           });
+
+          ScrollTrigger.sort();
+          ScrollTrigger.refresh();
+        };
+
+        syncStackedSections();
+
+        let refreshTimer: ReturnType<typeof setTimeout> | undefined;
+        const observer = new MutationObserver(() => {
+          if (refreshTimer) clearTimeout(refreshTimer);
+          refreshTimer = setTimeout(() => {
+            ScrollTrigger.refresh();
+          }, 150);
+        });
+
+        if (mainRef.current) {
+          observer.observe(mainRef.current, { childList: true, subtree: true });
         }
 
-        ScrollTrigger.sort();
-        ScrollTrigger.refresh();
+        return () => {
+          observer.disconnect();
+          if (refreshTimer) clearTimeout(refreshTimer);
+          stackTriggers.forEach((st) => st.kill());
+          stackTriggers.clear();
+        };
       });
 
       return () => mm.revert();
@@ -222,47 +280,73 @@ export function HomePage() {
       <Header />
 
       {/* ── Scene 01: Hero Scene ── */}
-      <HeroSection />
+      <div className="scene-stack-item relative" data-section-id="hero">
+        <HeroSection />
+        <div className="scene-dim-overlay pointer-events-none absolute inset-0 z-40 bg-slate-950 opacity-0" aria-hidden="true" />
+      </div>
 
       {/* ── Scene 02: About Scene ── */}
-      <LazySection id="about">
-        <AboutSection />
-      </LazySection>
+      <div className="scene-stack-item relative" data-section-id="about">
+        <LazySection id="about">
+          <AboutSection />
+        </LazySection>
+        <div className="scene-dim-overlay pointer-events-none absolute inset-0 z-40 bg-slate-950 opacity-0" aria-hidden="true" />
+      </div>
 
       {/* ── Scene 03: Skills Scene ── */}
-      <LazySection id="skills">
-        <SkillsSection />
-      </LazySection>
+      <div className="scene-stack-item relative" data-section-id="skills" data-stack-skip="true">
+        <LazySection id="skills">
+          <SkillsSection />
+        </LazySection>
+        <div className="scene-dim-overlay pointer-events-none absolute inset-0 z-40 bg-slate-950 opacity-0" aria-hidden="true" />
+      </div>
 
       {/* ── Scene 04: Experience Scrollytelling Timeline ── */}
-      <LazySection id="experience">
-        <ExperienceSection />
-      </LazySection>
+      <div className="scene-stack-item relative" data-section-id="experience">
+        <LazySection id="experience">
+          <ExperienceSection />
+        </LazySection>
+        <div className="scene-dim-overlay pointer-events-none absolute inset-0 z-40 bg-slate-950 opacity-0" aria-hidden="true" />
+      </div>
 
       {/* ── Scene 05: Projects Horizontal Showcase ── */}
-      <LazySection id="projects">
-        <ProjectsSection />
-      </LazySection>
+      <div className="scene-stack-item relative" data-section-id="projects">
+        <LazySection id="projects">
+          <ProjectsSection />
+        </LazySection>
+        <div className="scene-dim-overlay pointer-events-none absolute inset-0 z-40 bg-slate-950 opacity-0" aria-hidden="true" />
+      </div>
 
       {/* ── Scene 06: Certifications Gallery ── */}
-      <LazySection id="certificates">
-        <CertificationsSection />
-      </LazySection>
+      <div className="scene-stack-item relative" data-section-id="certificates">
+        <LazySection id="certificates">
+          <CertificationsSection />
+        </LazySection>
+        <div className="scene-dim-overlay pointer-events-none absolute inset-0 z-40 bg-slate-950 opacity-0" aria-hidden="true" />
+      </div>
 
       {/* ── Scene 07: Education Timeline ── */}
-      <LazySection id="education">
-        <EducationSection />
-      </LazySection>
+      <div className="scene-stack-item relative" data-section-id="education">
+        <LazySection id="education">
+          <EducationSection />
+        </LazySection>
+        <div className="scene-dim-overlay pointer-events-none absolute inset-0 z-40 bg-slate-950 opacity-0" aria-hidden="true" />
+      </div>
 
       {/* ── Scene 08: Resume Showcase ── */}
-      <LazySection id="resume">
-        <ResumeSection />
-      </LazySection>
+      <div className="scene-stack-item relative" data-section-id="resume">
+        <LazySection id="resume">
+          <ResumeSection />
+        </LazySection>
+        <div className="scene-dim-overlay pointer-events-none absolute inset-0 z-40 bg-slate-950 opacity-0" aria-hidden="true" />
+      </div>
 
       {/* ── Final Scene: Contact & Connect ── */}
-      <LazySection id="contact">
-        <ContactSection />
-      </LazySection>
+      <div className="scene-stack-item relative" data-section-id="contact">
+        <LazySection id="contact">
+          <ContactSection />
+        </LazySection>
+      </div>
 
       {/* ── Persistent Floating AI Chat Assistant ── */}
       <AiChatLauncher />

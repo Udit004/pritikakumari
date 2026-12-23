@@ -65,33 +65,37 @@ export const SingleSkillCard = forwardRef<HTMLDivElement, SingleSkillCardProps>(
         data-row={card.row}
         data-col={card.col}
       >
-        {/* Flippable 3D Card Inner (animated by GSAP scroll) */}
-        <div
-          className="single-skill-card-inner group w-full h-full"
-          style={{
-            transform: tilt.isHovered
-              ? `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale(1.02)`
-              : undefined,
-            transition: tilt.isHovered
-              ? "transform 0.12s ease-out"
-              : "transform 0.4s ease-out",
-          }}
-        >
-          {/* Manual Flipper Layer (Toggled individually on click) */}
+        {/* Flippable 3D Card Inner (animated exclusively by GSAP scroll) */}
+        <div className="single-skill-card-inner group w-full h-full">
+          {/* Hover Tilt Layer (isolated from GSAP rotateY so hover never overwrites 180deg flip) */}
           <div
-            className={`manual-flipper w-full h-full ${
-              manualFlipped ? "is-manual-flipped" : ""
-            }`}
+            className="w-full h-full"
+            style={{
+              transformStyle: "preserve-3d",
+              transform: tilt.isHovered
+                ? `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale(1.02)`
+                : undefined,
+              transition: tilt.isHovered
+                ? "transform 0.12s ease-out"
+                : "transform 0.4s ease-out",
+            }}
           >
-            {/* Card Back Face (0deg initially, showing Figma SVG artwork) */}
-            <SingleSkillCardBack
-              skill={card.skill}
-              index={card.index}
-              svgSrc={card.svgSrc}
-            />
+            {/* Manual Flipper Layer (Toggled individually on click) */}
+            <div
+              className={`manual-flipper w-full h-full ${
+                manualFlipped ? "is-manual-flipped" : ""
+              }`}
+            >
+              {/* Card Back Face (0deg initially, showing Figma SVG artwork) */}
+              <SingleSkillCardBack
+                skill={card.skill}
+                index={card.index}
+                svgSrc={card.svgSrc}
+              />
 
-            {/* Card Front Face (180deg initially, revealed after 3D flip) */}
-            <SingleSkillCardFront skill={card.skill} index={card.index} />
+              {/* Card Front Face (180deg initially, revealed after 3D flip) */}
+              <SingleSkillCardFront skill={card.skill} index={card.index} />
+            </div>
           </div>
         </div>
 

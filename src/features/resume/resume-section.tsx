@@ -40,14 +40,14 @@ export function ResumeSection() {
     <section id="resume" className="scene-section relative w-full min-h-[100svh] flex flex-col justify-center py-20 md:py-28">
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div
-          className="absolute top-0 left-0 h-72 w-96 rounded-full opacity-20 blur-3xl"
+          className="absolute top-0 left-0 h-72 w-96 rounded-full opacity-20"
           style={{
             background:
               "radial-gradient(ellipse at 0% 0%, rgba(45, 90, 108, 0.35) 0%, transparent 65%)",
           }}
         />
         <div
-          className="absolute bottom-0 right-0 h-60 w-80 rounded-full opacity-15 blur-3xl"
+          className="absolute bottom-0 right-0 h-60 w-80 rounded-full opacity-15"
           style={{
             background:
               "radial-gradient(ellipse at 100% 100%, rgba(184, 134, 11, 0.22) 0%, transparent 65%)",
@@ -138,6 +138,7 @@ export function ResumeSection() {
             <iframe
               src={`${resumePdfHref}#view=FitH&toolbar=0&navpanes=0`}
               title="Pritika Kumari resume preview"
+              loading="lazy"
               className="h-[min(62vh,680px)] min-h-105 w-full rounded-2xl border-0 bg-white"
             />
           </div>

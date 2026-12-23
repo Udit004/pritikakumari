@@ -60,14 +60,14 @@ export function ContactSection() {
       {/* Background decorations */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div
-          className="absolute top-1/4 left-10 w-96 h-72 rounded-full opacity-25 blur-3xl"
+          className="absolute top-1/4 left-10 w-96 h-72 rounded-full opacity-25"
           style={{
             background:
               "radial-gradient(ellipse at 0% 0%, rgba(16, 185, 129, 0.4) 0%, transparent 65%)",
           }}
         />
         <div
-          className="absolute bottom-1/4 right-10 w-80 h-60 rounded-full opacity-20 blur-3xl"
+          className="absolute bottom-1/4 right-10 w-80 h-60 rounded-full opacity-20"
           style={{
             background:
               "radial-gradient(ellipse at 100% 100%, rgba(45, 90, 108, 0.3) 0%, transparent 65%)",
