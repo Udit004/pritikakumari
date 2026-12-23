@@ -57,7 +57,7 @@ export function ContactForm({ itemVariants, onStatusChange }: ContactFormProps) 
       });
 
       await toast.promise(submission, {
-        loading: "Sending your message...",
+        loading: "Sending your message…",
         success: (message) => message,
         error: (error) =>
           error instanceof Error
@@ -112,9 +112,10 @@ export function ContactForm({ itemVariants, onStatusChange }: ContactFormProps) 
             id="contact-name"
             name="name"
             type="text"
+            autoComplete="name"
             placeholder="Your Name"
             required
-            className="w-full rounded-2xl border border-emerald-200/50 bg-slate-50/50 px-4 sm:px-5 py-3.5 sm:py-4 text-sm sm:text-base text-slate-900 placeholder:text-gray-400 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all"
+            className="w-full rounded-2xl border border-emerald-200/50 bg-slate-50/50 px-4 sm:px-5 py-3.5 sm:py-4 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-colors"
           />
           <label className="sr-only" htmlFor="contact-email">
             Your Email
@@ -123,9 +124,11 @@ export function ContactForm({ itemVariants, onStatusChange }: ContactFormProps) 
             id="contact-email"
             name="email"
             type="email"
+            autoComplete="email"
+            spellCheck={false}
             placeholder="Your Email"
             required
-            className="w-full rounded-2xl border border-emerald-200/50 bg-slate-50/50 px-4 sm:px-5 py-3.5 sm:py-4 text-sm sm:text-base text-slate-900 placeholder:text-gray-400 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all"
+            className="w-full rounded-2xl border border-emerald-200/50 bg-slate-50/50 px-4 sm:px-5 py-3.5 sm:py-4 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-colors"
           />
         </div>
 
@@ -137,9 +140,10 @@ export function ContactForm({ itemVariants, onStatusChange }: ContactFormProps) 
           id="contact-subject"
           name="subject"
           type="text"
+          autoComplete="off"
           placeholder="Subject"
           required
-          className="w-full rounded-2xl border border-emerald-200/50 bg-slate-50/50 px-4 sm:px-5 py-3.5 sm:py-4 text-sm sm:text-base text-slate-900 placeholder:text-gray-400 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all"
+          className="w-full rounded-2xl border border-emerald-200/50 bg-slate-50/50 px-4 sm:px-5 py-3.5 sm:py-4 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-colors"
         />
 
         {/* Message textarea */}
@@ -149,10 +153,10 @@ export function ContactForm({ itemVariants, onStatusChange }: ContactFormProps) 
         <textarea
           id="contact-message"
           name="message"
-          placeholder="Write your message here..."
+          placeholder="Write your message here…"
           rows={5}
           required
-          className="w-full rounded-2xl border border-emerald-200/50 bg-slate-50/50 px-4 sm:px-5 py-3.5 sm:py-4 text-sm sm:text-base text-slate-900 placeholder:text-gray-400 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all resize-none"
+          className="w-full rounded-2xl border border-emerald-200/50 bg-slate-50/50 px-4 sm:px-5 py-3.5 sm:py-4 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-colors resize-none"
         />
 
         {/* Submit button */}
@@ -161,8 +165,8 @@ export function ContactForm({ itemVariants, onStatusChange }: ContactFormProps) 
           disabled={isSubmitting}
           className="w-full flex items-center justify-center gap-2.5 rounded-2xl bg-slate-950 hover:bg-emerald-950 px-6 py-4 text-sm sm:text-base font-bold text-white transition hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
         >
-          <span className="text-emerald-400">{isSubmitting ? "Sending..." : "Send Message"}</span>
-          <Send className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-400" />
+          <span className="text-emerald-400">{isSubmitting ? "Sending…" : "Send Message"}</span>
+          <Send className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-400" aria-hidden="true" />
         </button>
       </form>
     </motion.div>

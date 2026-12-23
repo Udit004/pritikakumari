@@ -79,11 +79,11 @@ export function HeroSection() {
     const leftPanel = (
         <>
             {/* Badge */}
-            <div className="hero-left-elem group inline-flex w-fit items-center gap-2 rounded-full border border-green-200/80 bg-green-50/50 backdrop-blur-md mt-2 px-4 py-1.5 shadow-sm transition-all hover:bg-green-100/50">
+            <div className="hero-left-elem group inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 backdrop-blur-md mt-2 px-4 py-1.5 shadow-sm transition-colors hover:bg-emerald-500/15">
                 <span className="relative flex h-2.5 w-2.5">
                     <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
                 </span>
-                <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">
+                <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
                     HR Professional
                 </p>
             </div>
@@ -123,9 +123,9 @@ export function HeroSection() {
                     }}
                     className="hero-cta-primary group relative inline-flex w-full sm:w-auto items-center justify-center gap-2 overflow-hidden rounded-full bg-slate-900 px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
                 >
-                    <FileText className="cta-file-icon text-green-500 h-4 w-4 shrink-0" />
-                    <span className="text-green-500">{heroData.cta.primary}</span>
-                    <ArrowRight className="h-4 w-4 text-green-500 transition-transform group-hover:translate-x-1" />
+                    <FileText className="cta-file-icon text-emerald-400 h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="text-emerald-400">{heroData.cta.primary}</span>
+                    <ArrowRight className="h-4 w-4 text-emerald-400 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </Link>
 
                 <Link
@@ -138,9 +138,9 @@ export function HeroSection() {
                         play("heroSecondary");
                         trackEvent("click_linkedin", { section: "hero" });
                     }}
-                    className="hero-cta-secondary group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border-2 border-black bg-white/50 backdrop-blur-sm px-7 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-emerald-500 hover:bg-white hover:text-emerald-600"
+                    className="hero-cta-secondary group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border-2 border-slate-900 bg-white/60 backdrop-blur-sm px-7 py-3 text-sm font-semibold text-slate-800 transition-colors hover:border-emerald-600 hover:bg-white hover:text-emerald-700"
                 >
-                    <ExternalLink className="cta-external-icon h-4 w-4 transition-colors group-hover:text-green-500 shrink-0" />
+                    <ExternalLink className="cta-external-icon h-4 w-4 transition-colors group-hover:text-emerald-600 shrink-0" aria-hidden="true" />
                     {heroData.cta.secondary}
                 </Link>
             </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { aboutData } from "./data";
 import Image from "next/image";
 import { BarChart2, X, CheckCircle } from "lucide-react";
@@ -20,6 +20,17 @@ export function AboutSection() {
     const paragraphs = aboutData.summary.split("\n\n");
 
     useSectionTracking("about");
+
+    useEffect(() => {
+        if (!isImageOpen) return;
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                setIsImageOpen(false);
+            }
+        };
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [isImageOpen]);
 
     useGSAP(() => {
         // Entrance sequence
@@ -137,21 +148,25 @@ export function AboutSection() {
                     {/* Left Column — Text Intro */}
                     <div className="lg:col-span-7 flex flex-col justify-center space-y-4 sm:space-y-5 order-2 lg:order-1">
                         <div className="about-badge w-fit">
-                            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 backdrop-blur-md px-3.5 py-1 shadow-xs">
+                            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/15 backdrop-blur-md px-4 py-1.5 shadow-xs">
                                 <span className="relative flex h-2 w-2">
                                     <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                                 </span>
-                                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-800">
+                                <span className="text-xs font-bold uppercase tracking-widest text-emerald-700">
                                     About Me
                                 </span>
                             </div>
                         </div>
 
-                        <div className="about-heading space-y-1">
-                            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-950 leading-tight">
+                        <div className="about-heading space-y-3">
+                            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
                                 Delivering Purposeful HR &amp; People Operations
                             </h2>
-                            <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-emerald-600">
+                            <div className="flex items-center gap-2">
+                                <div className="w-12 h-1 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-300" />
+                                <div className="w-5 h-1 rounded-full bg-emerald-200" />
+                            </div>
+                            <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-emerald-700">
                                 Who I Am &amp; What Drives Me
                             </p>
                         </div>
@@ -193,8 +208,7 @@ export function AboutSection() {
                     <div className="lg:col-span-5 flex justify-center items-center order-1 lg:order-2">
                         <div
                             ref={imageWrapperRef}
-                            className="relative flex items-center justify-center cursor-pointer group/img"
-                            onClick={() => setIsImageOpen(true)}
+                            className="relative flex items-center justify-center group/img"
                         >
                             <div
                                 aria-hidden="true"
@@ -223,8 +237,11 @@ export function AboutSection() {
                                 style={{ inset: "-1.5px" }}
                             />
 
-                            <div
-                                className="relative overflow-hidden rounded-full shadow-2xl shadow-emerald-500/20 transition-transform duration-500 group-hover/img:scale-105"
+                            <button
+                                type="button"
+                                onClick={() => setIsImageOpen(true)}
+                                aria-label="View profile photo in full size"
+                                className="relative overflow-hidden rounded-full shadow-2xl shadow-emerald-500/20 transition-transform duration-500 group-hover/img:scale-105 cursor-pointer"
                                 style={{
                                     width: "clamp(220px, 28vw, 340px)",
                                     height: "clamp(220px, 28vw, 340px)",
@@ -243,7 +260,7 @@ export function AboutSection() {
                                     className="absolute inset-0 rounded-full pointer-events-none"
                                     style={{ boxShadow: "inset 0 0 35px 5px rgba(0,0,0,0.12)" }}
                                 />
-                            </div>
+                            </button>
 
                             <div className="floating-card absolute -right-3 bottom-3 sm:-right-6 sm:bottom-4 z-20 cursor-default">
                                 <div className="flex items-center gap-2.5 rounded-2xl bg-white/90 backdrop-blur-xl border border-white/80 shadow-xl p-2.5 pr-4">
@@ -270,18 +287,22 @@ export function AboutSection() {
             <AnimatePresence>
                 {isImageOpen && (
                     <motion.div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Profile photo preview"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         onClick={() => setIsImageOpen(false)}
-                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 cursor-zoom-out"
+                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overscroll-contain cursor-zoom-out"
                     >
                         <button 
-                            className="absolute top-6 right-6 text-white/70 hover:text-white transition-colors bg-white/10 rounded-full p-2 cursor-pointer"
+                            type="button"
+                            className="absolute top-6 right-6 inline-flex h-10 w-10 items-center justify-center text-white/80 hover:text-white transition-colors bg-white/10 rounded-full cursor-pointer"
                             onClick={() => setIsImageOpen(false)}
                             aria-label="Close image preview"
                         >
-                            <X className="w-6 h-6" />
+                            <X className="w-6 h-6" aria-hidden="true" />
                         </button>
                         <motion.div
                             initial={{ scale: 0.9, opacity: 0, y: 20 }}

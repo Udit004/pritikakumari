@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Download, Eye, Expand, FileText, X } from "lucide-react";
 import { useSectionTracking } from "@/hooks/useSectionTracking";
@@ -15,6 +15,17 @@ export function ResumeSection() {
   const { play } = useSound();
 
   useSectionTracking("resume");
+
+  useEffect(() => {
+    if (!isFullscreenOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsFullscreenOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isFullscreenOpen]);
 
   const itemVariants = {
     hidden: { opacity: 0, y: 18 },
@@ -54,23 +65,23 @@ export function ResumeSection() {
           viewport={{ once: true, margin: "-100px" }}
         >
           {/* Left side: Text */}
-          <div className="flex-1 space-y-4">
+          <div className="flex-1 space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 px-4 py-1.5 border border-emerald-500/25">
               <div className="w-2 h-2 rounded-full bg-emerald-500" />
-              <p className="text-xs font-bold uppercase tracking-widest text-emerald-600">
+              <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
                 Resume
               </p>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
               Resume
             </h2>
-            <p className="max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
-              Quick preview, full-page open, and download.
-            </p>
             <div className="flex items-center gap-2">
               <div className="h-1 w-12 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-300" />
               <div className="h-1 w-5 rounded-full bg-emerald-200" />
             </div>
+            <p className="max-w-2xl text-lg leading-relaxed text-slate-600">
+              Quick preview, full-page open, and download.
+            </p>
           </div>
 
           {/* Right side: Image */}
@@ -165,7 +176,12 @@ export function ResumeSection() {
       </div>
 
       {isFullscreenOpen ? (
-        <div className="fixed inset-0 z-50 bg-slate-950/90 p-4 sm:p-8">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Full screen resume preview"
+          className="fixed inset-0 z-50 bg-slate-950/90 p-4 overscroll-contain sm:p-8"
+        >
           <div className="mx-auto flex h-full w-full max-w-7xl flex-col overflow-hidden rounded-4xl bg-white shadow-2xl">
             <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 sm:px-6">
               <div>

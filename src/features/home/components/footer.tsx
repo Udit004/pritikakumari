@@ -3,12 +3,14 @@ import Image from "next/image";
 import { Mail, MapPin, ExternalLink, ArrowUpRight, Heart } from "lucide-react";
 
 const quickLinks = [
-  { label: "Home", href: "#home" },
+  { label: "Home", href: "#hero" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
+  { label: "Certificates", href: "#certificates" },
   { label: "Education", href: "#education" },
+  { label: "Resume", href: "#resume" },
 ];
 
 const socialLinks = [
@@ -91,19 +93,19 @@ export function Footer() {
 
           {/* Column 1 — Quick Links */}
           <div>
-            <h4 className="mb-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">
+            <h4 className="mb-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">
               <span className="h-px w-5 bg-emerald-500/60" />
               Navigate
             </h4>
-            <ul className="space-y-1">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-1">
               {quickLinks.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="group inline-flex items-center gap-2 py-1.5 text-sm font-medium text-slate-200 transition-all duration-200 hover:text-white"
+                    className="group inline-flex items-center gap-2 py-1.5 text-sm font-medium text-slate-300 transition-colors duration-200 hover:text-white"
                   >
-                    <span className="h-px w-0 bg-emerald-400 text-slate-200 hover:text-white transition-all duration-300 group-hover:w-4" />
-                    <span className="text-slate-500 hover:text-white">{link.label}</span>
+                    <span className="h-px w-0 bg-emerald-400 transition-all duration-300 group-hover:w-4" />
+                    <span className="text-slate-300 transition-colors group-hover:text-white">{link.label}</span>
                   </Link>
                 </li>
               ))}
@@ -112,7 +114,7 @@ export function Footer() {
 
           {/* Column 2 — Connect */}
           <div>
-            <h4 className="mb-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">
+            <h4 className="mb-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">
               <span className="h-px w-5 bg-emerald-500/60" />
               Connect
             </h4>
@@ -126,14 +128,14 @@ export function Footer() {
                     className="group flex items-start gap-3 rounded-xl border border-white/5 bg-white/3 p-3 transition-all duration-200 hover:border-emerald-500/30 hover:bg-emerald-500/5"
                   >
                     <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400 transition-colors group-hover:bg-emerald-500/20">
-                      <Icon className="h-4 w-4" />
+                      <Icon className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-slate-200 flex items-center gap-1">
                         {label}
-                        <ArrowUpRight className="h-3 w-3 opacity-0 -translate-y-0.5 translate-x-0.5 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0" />
+                        <ArrowUpRight className="h-3 w-3 opacity-0 -translate-y-0.5 translate-x-0.5 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0" aria-hidden="true" />
                       </p>
-                      <p className="mt-0.5 truncate text-xs text-slate-500">{description}</p>
+                      <p className="mt-0.5 truncate text-xs text-slate-400">{description}</p>
                     </div>
                   </a>
                 </li>
@@ -143,7 +145,7 @@ export function Footer() {
 
           {/* Column 3 — Location + CTA */}
           <div className="sm:col-span-2 lg:col-span-1">
-            <h4 className="mb-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">
+            <h4 className="mb-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">
               <span className="h-px w-5 bg-emerald-500/60" />
               Location
             </h4>
@@ -151,11 +153,11 @@ export function Footer() {
             {/* Location card */}
             <div className="mb-6 flex items-start gap-3 rounded-xl border border-white/5 bg-white/3 p-4">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400">
-                <MapPin className="h-4 w-4" />
+                <MapPin className="h-4 w-4" aria-hidden="true" />
               </div>
               <div>
                 <p className="text-sm font-semibold text-slate-200">Noida, Uttar Pradesh</p>
-                <p className="mt-0.5 text-xs text-slate-500">India · Open to opportunities</p>
+                <p className="mt-0.5 text-xs text-slate-400">India · Open to opportunities</p>
               </div>
             </div>
 
@@ -165,7 +167,7 @@ export function Footer() {
               className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 transition-all duration-200 hover:bg-emerald-400 hover:shadow-emerald-400/30 hover:-translate-y-0.5"
             >
               Get In Touch
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -174,10 +176,10 @@ export function Footer() {
       {/* ── Bottom Bar ── */}
       <div className="relative z-10 border-t border-white/5 px-4 py-6 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 text-center sm:flex-row sm:justify-between sm:text-left">
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-slate-400">
             © {currentYear} Pritika Kumari. All rights reserved.
           </p>
-          <p className="flex items-center gap-1.5 text-xs text-slate-600">
+          <p className="flex items-center gap-1.5 text-xs text-slate-400">
             Crafted with
             <Heart className="h-3 w-3 fill-emerald-500 text-emerald-500" aria-hidden="true" />
             for HR excellence &amp; professional growth.

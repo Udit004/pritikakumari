@@ -29,58 +29,46 @@ export default function Header() {
           <div className="w-full md:w-1/2 space-y-6">
             {/* Badge */}
             <motion.div
-              className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5"
-              style={{
-                background: "rgba(16,185,129,0.08)",
-                border: "1px solid rgba(16,185,129,0.25)",
-              }}
+              className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 px-4 py-1.5 border border-emerald-500/25"
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span
-                className="inline-block w-2 h-2 rounded-full"
-                style={{ background: "#10b981" }}
-              />
-              <span
-                className="text-[11px] font-bold uppercase tracking-[0.12em]"
-                style={{ color: "#059669" }}
-              >
+              <span className="inline-block w-2 h-2 rounded-full bg-emerald-500" />
+              <span className="text-xs font-bold uppercase tracking-widest text-emerald-700">
                 Certifications
               </span>
             </motion.div>
 
             {/* Heading */}
             <motion.h2
-              className="text-4xl sm:text-5xl font-bold tracking-tight text-gray-900"
+              className="text-4xl md:text-5xl font-bold tracking-tight text-slate-900 leading-tight"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             >
-              Professional Certifications <br className="hidden lg:block" />& Learning Journey
+              Professional Certifications <br className="hidden lg:block" />&amp; Learning Journey
             </motion.h2>
 
             {/* Underline accent */}
             <motion.div
-              className="flex items-center gap-2.5"
+              className="flex items-center gap-2"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
             >
               <motion.div
-                className="h-[3px] w-14 rounded-full"
-                style={{ background: "linear-gradient(90deg, #10b981, #a7f3d0)" }}
+                className="h-1 w-12 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-300"
                 initial={{ scaleX: 0, originX: "0%" }}
                 whileInView={{ scaleX: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.55, delay: 0.32 }}
               />
               <motion.div
-                className="h-[3px] w-5 rounded-full"
-                style={{ background: "rgba(16,185,129,0.2)" }}
+                className="h-1 w-5 rounded-full bg-emerald-200"
                 initial={{ scaleX: 0, originX: "0%" }}
                 whileInView={{ scaleX: 1 }}
                 viewport={{ once: true }}
@@ -90,8 +78,7 @@ export default function Header() {
 
             {/* Description */}
             <motion.p
-              className="text-base max-w-xl"
-              style={{ color: "#4b5563", lineHeight: "1.8" }}
+              className="text-lg text-slate-600 leading-relaxed max-w-2xl"
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

@@ -214,6 +214,7 @@ export function HomePage() {
 
   return (
     <main
+      id="main-content"
       ref={mainRef}
       className="relative bg-surface-secondary selection:bg-emerald-500/20 selection:text-emerald-950"
     >

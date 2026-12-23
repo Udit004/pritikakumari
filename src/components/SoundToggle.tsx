@@ -19,7 +19,7 @@ export function SoundToggle() {
       aria-label={enabled ? "Mute interface sounds" : "Enable interface sounds"}
       aria-pressed={enabled}
       title={enabled ? "Sound on" : "Sound off"}
-      className="inline-flex items-center justify-center rounded-full p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+      className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950"
     >
       {enabled ? (
         <Volume2 size={15} aria-hidden="true" />

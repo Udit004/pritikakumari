@@ -553,9 +553,9 @@ export function SkillsSection() {
         <div className="w-full flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12">
           {/* Left Text */}
           <div className="flex-1 space-y-3 lg:space-y-4 text-left">
-            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 px-3.5 py-1.5 border border-emerald-500/25">
+            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 px-4 py-1.5 border border-emerald-500/25">
               <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <p className="text-xs font-bold uppercase tracking-widest text-emerald-600">
+              <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
                 Core Competencies
               </p>
             </div>

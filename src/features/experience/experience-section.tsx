@@ -116,7 +116,7 @@ export function ExperienceSection() {
           <div className="flex-1 space-y-6 text-left">
             <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 px-4 py-1.5 border border-emerald-500/25">
               <div className="w-2 h-2 rounded-full bg-emerald-500" />
-              <p className="text-xs font-bold uppercase tracking-widest text-emerald-600">
+              <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
                 Career History
               </p>
             </div>
@@ -127,7 +127,7 @@ export function ExperienceSection() {
               <div className="w-12 h-1 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-300" />
               <div className="w-5 h-1 rounded-full bg-emerald-200" />
             </div>
-            <p className="text-lg text-gray-600 leading-relaxed max-w-2xl">
+            <p className="text-lg text-slate-600 leading-relaxed max-w-2xl">
               Demonstrated hands-on experience in full employee lifecycle management, HRMS operations, payroll validation, and statutory compliance.
             </p>
           </div>

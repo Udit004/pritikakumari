@@ -152,7 +152,7 @@ export function AiChatSection({ initialOpen = false }: { initialOpen?: boolean }
       </button>
 
       {isOpen ? (
-        <div className="fixed inset-0 z-50 flex items-end justify-end bg-black/35 p-3 backdrop-blur-[3px] sm:p-6">
+        <div className="fixed inset-0 z-50 flex items-end justify-end bg-black/35 p-3 overscroll-contain backdrop-blur-[3px] sm:p-6">
           <button
             type="button"
             aria-label="Close AI chat backdrop"
@@ -403,11 +403,12 @@ export function AiChatSection({ initialOpen = false }: { initialOpen?: boolean }
                     <textarea
                       id="ai-chat-input"
                       ref={inputRef}
+                      aria-label="Ask AI assistant a question"
                       value={draft}
                       onChange={(event) => setDraft(event.target.value)}
                       onKeyDown={handleInputKeyDown}
                       onFocus={() => setShowSuggestions(false)}
-                      placeholder="Ask about the portfolio, the resume, or the experience summary..."
+                      placeholder="Ask about the portfolio, the resume, or the experience summary…"
                       rows={1}
                       className="max-h-56 min-h-10 flex-1 resize-none border-0 bg-transparent px-0 py-1 text-sm text-black placeholder:text-black/50 outline-none"
                     />

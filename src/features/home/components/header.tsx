@@ -136,6 +136,17 @@ export function Header() {
         };
     }, [navLinks, isMobileMenuOpen]);
 
+    useEffect(() => {
+        if (!isMobileMenuOpen) return;
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                setIsMobileMenuOpen(false);
+            }
+        };
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [isMobileMenuOpen]);
+
     return (
         <header className={`fixed left-0 right-0 transition-all duration-300 ${isMobileMenuOpen ? 'z-[60]' : 'z-50'} ${isScrolled ? 'top-2' : 'top-4'}`}>
             <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 transition-all duration-300 bg-transparent ${isScrolled ? 'lg:bg-white/90 lg:backdrop-blur-md lg:shadow-lg lg:rounded-2xl lg:overflow-hidden' : ''}`}>
@@ -183,10 +194,10 @@ export function Header() {
                                         }
                                     }}
                                     className={`
-                                        relative px-3.5 py-1.5 text-[13px] font-semibold transition-colors duration-300 rounded-full
+                                        group/nav relative px-3.5 py-1.5 text-[13px] font-semibold transition-colors duration-300 rounded-full
                                         ${isActive
                                             ? "text-emerald-400"
-                                            : "text-slate-500 hover:text-slate-900 hover:bg-slate-100/50"
+                                            : "text-slate-700 hover:text-slate-950 hover:bg-slate-100/70"
                                         }
                                     `}
                                 >
@@ -198,7 +209,7 @@ export function Header() {
                                             style={{ zIndex: 0 }}
                                         />
                                     )}
-                                    <span className={`relative z-10 ${isActive ? "text-emerald-400" : "text-black"}`}>{link.label}</span>
+                                    <span className={`relative z-10 transition-colors duration-200 ${isActive ? "text-emerald-400" : "text-slate-700 group-hover/nav:text-slate-950"}`}>{link.label}</span>
                                 </Link>
                             );
                         })}
@@ -225,11 +236,13 @@ export function Header() {
                         </Link>
 
                         <button
+                            type="button"
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                            className={`lg:hidden inline-flex items-center justify-center rounded-full p-1.5 transition-colors ${isMobileMenuOpen ? 'bg-slate-900/10 text-slate-900' : 'text-slate-800 hover:bg-white/60'}`}
+                            className={`lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors cursor-pointer ${isMobileMenuOpen ? 'bg-slate-900/10 text-slate-900' : 'text-slate-800 hover:bg-white/60'}`}
                             aria-label="Toggle mobile menu"
+                            aria-expanded={isMobileMenuOpen}
                         >
-                            {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                            {isMobileMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
                         </button>
                     </div>
                 </div>
@@ -272,7 +285,7 @@ export function Header() {
                     </button>
                 </div>
 
-                <div className="flex flex-col gap-1 px-4 py-4 overflow-y-auto">
+                <div className="flex flex-col gap-1 px-4 py-4 overflow-y-auto overscroll-contain">
                     {navLinks.map((link) => {
                         const isActive = activeSection === link.id;
                         const Icon = link.icon;
@@ -305,13 +318,14 @@ export function Header() {
                                     />
                                 )}
                                 <Icon
+                                    aria-hidden="true"
                                     className={`relative z-10 h-[18px] w-[18px] shrink-0 ${
                                         isActive ? "text-emerald-800" : "text-slate-700"
                                     }`}
                                 />
                                 <span className="relative z-10">{link.label}</span>
                                 {link.externalHint && (
-                                    <ExternalLink className="relative z-10 h-3.5 w-3.5 text-slate-600 ml-0.5" />
+                                    <ExternalLink className="relative z-10 h-3.5 w-3.5 text-slate-600 ml-0.5" aria-hidden="true" />
                                 )}
                             </Link>
                         );
