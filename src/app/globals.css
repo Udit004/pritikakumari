@@ -82,6 +82,41 @@ body {
   min-height: 100svh;
 }
 
+/* Alternating surface rhythm so each section chapter is visually distinct */
+#hero.scene-section,
+#skills.scene-section {
+  background-color: #f8faf9;
+}
+
+#about.scene-section,
+#certificates.scene-section,
+#contact.scene-section {
+  background-color: #eef6f3;
+}
+
+#experience.scene-section,
+#resume.scene-section {
+  background-color: #f1f7f5;
+}
+
+#projects.scene-section,
+#education.scene-section {
+  background-color: #ffffff;
+}
+
+.scene-chapter-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(16, 185, 129, 0.55) 50%,
+    transparent 100%
+  );
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
 /* Concise scenes that align as full viewports */
 .scene-fullscreen {
   min-height: 100svh;
